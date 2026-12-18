@@ -361,6 +361,42 @@ table.mx tr.we td{background:var(--surface-2)} table.mx tr.we td:first-child{bac
 table.mx tr.today td{box-shadow:inset 0 2px 0 var(--brand-2)}
 table.mx.sm td.pos,table.mx.prox td.pos{color:var(--gain)} table.mx.sm td.neg,table.mx.prox td.neg{color:var(--loss)}
 table.mx tr.key td.pos,table.mx tr.key td.neg{color:inherit}
+.calwrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:16px;align-items:start}
+@media (max-width:1000px){.calwrap{grid-template-columns:1fr}}
+.calnav{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.calnav b{font-size:15px;min-width:150px;text-align:center}
+.calnav .leg{margin-left:auto;display:flex;gap:12px;font-size:11.5px}
+.calnav .leg .lt{color:var(--loss);border:1px solid var(--loss);border-radius:4px;padding:0 5px}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cgrid .wh{font-size:11px;color:var(--ink-3);text-align:center;padding:2px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.cd{min-height:88px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:6px 7px;display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:left;cursor:pointer;font-size:11.5px;overflow:hidden}
+.cd.out{background:transparent;border-color:transparent;cursor:default}
+.cd.we{background:var(--surface-2)}
+.cd:not(.out):hover{border-color:var(--brand-2)}
+.cd .dn{font-weight:600;font-size:12.5px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.cd .dn i{font-style:normal;font-size:10px;background:var(--brand);color:#fff;border-radius:999px;padding:0 6px}
+.cd .vr{color:var(--gain);font-weight:600;white-space:nowrap}
+.cd .vp{color:var(--loss);font-weight:600;white-space:nowrap}
+.cd .nt{color:var(--ink-3);font-size:10.5px;margin-top:auto}
+.cd.late{box-shadow:inset 3px 0 0 var(--loss)}
+.cd.today{border-color:var(--brand);border-width:2px}
+.cd.sel{background:var(--brand-soft);border-color:var(--brand)}
+.calnav .leg .vr{color:var(--gain)}.calnav .leg .vp{color:var(--loss)}
+.cdet{border:1px solid var(--line);border-radius:10px;background:var(--surface);position:sticky;top:150px}
+.cdet .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cdet .dh b{font-size:15px}
+.cdet .dt{display:flex;gap:12px;font-size:12.5px}
+.cdet .dl{max-height:560px;overflow:auto;padding:4px 14px 12px}
+.tg2{margin-top:10px}
+.tg2 .th{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 0;border-bottom:2px solid}
+.tg2 .th.R{color:var(--gain);border-color:var(--gain)}.tg2 .th.P{color:var(--loss);border-color:var(--loss)}
+.tg2 .pe{font-size:11.5px;padding:6px 0 2px;color:var(--ink-2)}
+.ti{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ti .tl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px}
+.ti .tm{grid-column:1;font-size:11.5px;color:var(--ink-3)}
+.ti .tv{grid-column:2;grid-row:1/span 2;align-self:center;font-weight:600;font-size:12.5px}
+.echip{display:inline-block;font-size:10.5px;font-weight:600;border-radius:999px;padding:1px 8px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);white-space:nowrap}
+.pos{color:var(--gain)} .neg{color:var(--loss)}
 .tp{display:inline-block;font-size:10.5px;font-weight:600;border-radius:4px;padding:1px 6px;margin-right:7px}
 .tp.R{background:var(--gain-soft);color:var(--gain)} .tp.P{background:var(--loss-soft);color:var(--loss)}
 </style>
@@ -898,11 +934,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     <div class="panel" id="inadBox"></div>
 
     <div class="section-h">
-      <div><h2>Próximos vencimentos</h2><div class="sub">Títulos a receber e a pagar com vencimento a partir da data de referência</div></div>
+      <div><h2>Calendário de vencimentos</h2><div class="sub">Títulos a receber e a pagar em aberto por dia de vencimento. Clique em um dia para ver os títulos e a empresa de cada um</div></div>
       <div class="tools">
-        <div class="seg" id="proxDias"><button type="button" aria-pressed="false" data-d="7">7 dias</button><button type="button" aria-pressed="true" data-d="15">15 dias</button><button type="button" aria-pressed="false" data-d="30">30 dias</button></div>
         <div class="seg" id="proxTipo"><button type="button" aria-pressed="true" data-t="all">Todos</button><button type="button" aria-pressed="false" data-t="R">A receber</button><button type="button" aria-pressed="false" data-t="P">A pagar</button></div>
-        <button class="btn" type="button" id="proxExp">Expandir tudo</button>
       </div>
     </div>
     <div class="panel" id="proxBox"></div>
@@ -1056,7 +1090,7 @@ const isTransfer = r => {const c=classify(r.cat);return norm(c.classif)==='trans
 const PRESET_MAP={'147':'EMPRESARIAL PROCESSOS DOCUMENTAIS','1':'EMPRESARIAL BPO FINANCEIRO','97':'EMPRESARIAL ASSESSORIA CONTABIL'};
 const blankDB = () => ({cash:[],titles:[],gl:[],budget:null,drePlan:null,openings:{},splits:{},models:{},files:[],empMap:{...PRESET_MAP},plan:defaultPlanMap(),logo:null,theme:'auto'});
 let DB = blankDB();
-const UI = {inad:{q:'',open:new Set()}, prox:{dias:15,tipo:'all',open:new Set(),all:false,touched:false}, sm:{dt:'prev',incVenc:false,open:new Set()}, orcMode:'dre', orcView:'mes', orcQ:'', orcOpen:new Set(), orcAll:false, ftCli:'', emps:null, anos:null, meses:null, contas:null, base:todayISO(), mxDim:'cat', mxOpen:new Set(), mxAll:false, mxSearch:'',
+const UI = {inad:{q:'',open:new Set()}, prox:{tipo:'all',m:null,sel:null}, sm:{dt:'prev',incVenc:false,open:new Set()}, orcMode:'dre', orcView:'mes', orcQ:'', orcOpen:new Set(), orcAll:false, ftCli:'', emps:null, anos:null, meses:null, contas:null, base:todayISO(), mxDim:'cat', mxOpen:new Set(), mxAll:false, mxSearch:'',
   ag:{R:{bucket:null,q:'',open:new Set()},P:{bucket:null,q:'',open:new Set()}}, showMatched:false, prDate:'prev', dreSeg:'none', dreQ:'', dreOpen:new Set(), dreAll:false, plMode:'fc', prOver:false, ftFut:false, view:'caixa', plShow:'mov', plQ:''};
 const charts={};
 
@@ -2386,35 +2420,67 @@ function inadPDF(o){
   doc.save(fn);toast('PDF gerado: '+fn);
 }
 
-/* ---------- 2. Próximos vencimentos ---------- */
+/* ---------- 2. Próximos vencimentos (calendário) ---------- */
+function empChip(e){const es=allEmps();const i=Math.max(0,es.indexOf(e));const c=PAL()[i%10];
+  return `<span class="echip" style="--c:${c}" title="${esc(e)}">${esc(coShort(e))}</span>`;}
 function renderProx(op){
-  const st=UI.prox;const end=addDays(UI.base,st.dias);
-  const L=op.filter(t=>t.venc>=UI.base&&t.venc<=end&&(st.tipo==='all'||t.tipo===st.tipo));
-  const by=new Map();for(const t of L){if(!by.has(t.venc))by.set(t.venc,[]);by.get(t.venc).push(t);}
-  const days=[...by.keys()].sort();
-  const R=L.filter(t=>t.tipo==='R').reduce((a,t)=>a+t.aberto,0),P=L.filter(t=>t.tipo==='P').reduce((a,t)=>a+t.aberto,0);
-  const hoje=(by.get(UI.base)||[]);
-  let rows='';
-  for(const d of days){
-    const ts=by.get(d);const r=ts.filter(t=>t.tipo==='R').reduce((a,t)=>a+t.aberto,0),p=ts.filter(t=>t.tipo==='P').reduce((a,t)=>a+t.aberto,0);
-    const open=st.all||st.open.has(d)||(!st.touched&&diffDays(d,UI.base)<=1);
-    const lab=d===UI.base?'Hoje':diffDays(d,UI.base)===1?'Amanhã':`Em ${diffDays(d,UI.base)} dias`;
-    rows+=`<tr class="grp0 ${isWE(d)?'we':''}"><td>${tog2(d,open,fmtD(d))}<b>${fmtD(d)}</b> <span class="muted">${wday(d)}</span> <span class="tag ${d===UI.base?'u':''}">${lab}</span></td><td class="num">${ts.length}</td><td class="num pos">${n2(r)}</td><td class="num neg">${p?n2(-p):'–'}</td><td class="num ${r-p<0?'neg':''}"><b>${n2(r-p)}</b></td></tr>`;
-    if(open)for(const t of ts.sort((a,b)=>a.tipo===b.tipo?b.aberto-a.aberto:(a.tipo==='R'?-1:1)))
-      rows+=`<tr class="lv2"><td><span class="tp ${t.tipo}">${t.tipo==='R'?'Receber':'Pagar'}</span>${esc(t.nome)}<span class="muted"> | ${esc(t.cat)} | Doc. ${esc(tDoc(t))}${allEmps().length>1?' | '+esc(coShort(t.emp)):''}</span></td><td></td><td class="num">${t.tipo==='R'?n2(t.aberto):''}</td><td class="num">${t.tipo==='P'?n2(-t.aberto):''}</td><td></td></tr>`;
-  }
+  const st=UI.prox;if(!st.m)st.m=ym(UI.base);
+  const m=st.m,ini=m+'-01',fim=monthEnd(m);
+  const L=op.filter(t=>t.venc&&(st.tipo==='all'||t.tipo===st.tipo));
+  const by=new Map();for(const t of L){if(t.venc<ini||t.venc>fim)continue;if(!by.has(t.venc))by.set(t.venc,[]);by.get(t.venc).push(t);}
+  const sum=(ts,tp)=>ts.filter(t=>t.tipo===tp).reduce((a,t)=>a+t.aberto,0);
+  const all=[...by.values()].flat();const R=sum(all,'R'),P=sum(all,'P');
+  const late=all.filter(t=>t.venc<UI.base);
+  if(!st.sel||ym(st.sel)!==m)st.sel=(ym(UI.base)===m?UI.base:([...by.keys()].sort()[0]||ini));
+  // grade
+  const first=new Date(ini+'T12:00:00').getDay();const cells=[];
+  for(let i=0;i<first;i++)cells.push(null);
+  for(let d=ini;d<=fim;d=addDays(d,1))cells.push(d);
+  while(cells.length%7)cells.push(null);
+  const fmtC=v=>'R$ '+(v<1000?fInt.format(Math.round(v)):(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:v<10000?1:0})+' mil');
+  const grid=cells.map(d=>{
+    if(!d)return '<div class="cd out"></div>';
+    const ts=by.get(d)||[];const r=sum(ts,'R'),p=sum(ts,'P');const past=d<UI.base,hoje=d===UI.base;
+    const cls=['cd',isWE(d)?'we':'',hoje?'today':'',d===st.sel?'sel':'',ts.length?'has':'',past&&ts.length?'late':''].join(' ');
+    return `<button type="button" class="${cls}" data-d="${d}" aria-pressed="${d===st.sel}" aria-label="${fmtD(d)}: a receber ${brl(r)}, a pagar ${brl(p)}">
+      <span class="dn">${+d.slice(8)}${hoje?'<i>hoje</i>':''}</span>
+      ${r?`<span class="vr" title="A receber ${brl(r)}">▲ ${fmtC(r)}</span>`:''}
+      ${p?`<span class="vp" title="A pagar ${brl(p)}">▼ ${fmtC(p)}</span>`:''}
+      ${ts.length?`<span class="nt">${ts.length} título${ts.length>1?'s':''}${past?' · em atraso':''}</span>`:''}</button>`;}).join('');
+  // detalhe do dia
+  const ts=(by.get(st.sel)||[]).slice();const dr=sum(ts,'R'),dp=sum(ts,'P');
+  const item=t=>`<div class="ti ${t.tipo}"><div class="tl"><b>${esc(t.nome)}</b>${empChip(t.emp)}</div>
+     <div class="tm">${esc(t.cat)} · Doc. ${esc(tDoc(t))}${t.venc<UI.base?` · <span class="neg">${diffDays(UI.base,t.venc)} dias em atraso</span>`:''}${t.bank?' · <span style="color:var(--warn)">⚠ baixa no extrato</span>':''}</div>
+     <div class="tv num ${t.tipo==='R'?'pos':'neg'}">${t.tipo==='R'?'':'−'}${n2(t.aberto)}</div></div>`;
+  const grp=(tp,lab)=>{const g=ts.filter(t=>t.tipo===tp).sort((a,b)=>b.aberto-a.aberto);if(!g.length)return '';
+    // subtotal por empresa
+    const pe=new Map();for(const t of g)pe.set(t.emp,(pe.get(t.emp)||0)+t.aberto);
+    return `<div class="tg2"><div class="th ${tp}">${lab}<span class="num">${tp==='R'?'':'−'}${n2(sum(g,tp))}</span></div>
+      ${pe.size>1?`<div class="pe">${[...pe].sort((a,b)=>b[1]-a[1]).map(([e,v])=>`${empChip(e)} <span class="num">${n2(v)}</span>`).join(' &nbsp; ')}</div>`:''}
+      ${g.map(item).join('')}</div>`;};
+  const detail=ts.length?`${grp('R','A receber')}${grp('P','A pagar')}`:`<p class="muted" style="padding:6px 2px">Nenhum título com vencimento neste dia.</p>`;
   $('#proxBox').innerHTML=`<div class="panel-b" style="padding-top:16px">
     <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-      <div class="kpi"><div class="k">Vencendo hoje</div><div class="v num">${fInt.format(hoje.length)} título(s)</div></div>
-      <div class="kpi"><div class="k">A receber até ${fmtD(end)}</div><div class="v num pos">${brl(R)}</div></div>
-      <div class="kpi"><div class="k">A pagar até ${fmtD(end)}</div><div class="v num neg">${brl(-P)}</div></div>
-      <div class="kpi"><div class="k">Saldo líquido do período</div><div class="v num ${R-P<0?'neg':'pos'}">${brl(R-P)}</div></div></div>
-    <div class="tablewrap" style="max-height:560px"><table class="mx prox"><thead><tr><th>Vencimento</th><th>Títulos</th><th>A receber</th><th>A pagar</th><th>Líquido do dia</th></tr></thead>
-    <tbody>${rows||'<tr><td colspan="5" class="muted">Nenhum título com vencimento no período.</td></tr>'}</tbody></table></div></div>`;
-  $('#proxBox').querySelectorAll('.tg[data-id]').forEach(b=>b.onclick=()=>{const d=b.dataset.id;
-    if(!st.touched){st.touched=true;st.open=new Set(days.filter(x=>diffDays(x,UI.base)<=1));}
-    if(st.all){st.all=false;st.open=new Set(days);} st.open.has(d)?st.open.delete(d):st.open.add(d);renderProx(op);});
-  $('#proxExp').textContent=st.all?'Recolher tudo':'Expandir tudo';
+      <div class="kpi"><div class="k">A receber no mês</div><div class="v num pos">${brl(R)}</div></div>
+      <div class="kpi"><div class="k">A pagar no mês</div><div class="v num neg">${brl(-P)}</div></div>
+      <div class="kpi"><div class="k">Saldo líquido do mês</div><div class="v num ${R-P<0?'neg':'pos'}">${brl(R-P)}</div></div>
+      <div class="kpi"><div class="k">Em atraso no mês</div><div class="v num ${late.length?'neg':''}">${fInt.format(late.length)} título(s)</div><div class="delta">${brl(late.reduce((a,t)=>a+(t.tipo==='R'?t.aberto:-t.aberto),0))} líquido</div></div></div>
+    <div class="calwrap">
+      <div class="cal">
+        <div class="calnav"><button type="button" class="btn sm" data-nav="-1" aria-label="Mês anterior">‹</button>
+          <b>${MESL[+m.slice(5)-1]} de ${m.slice(0,4)}</b>
+          <button type="button" class="btn sm" data-nav="1" aria-label="Próximo mês">›</button>
+          ${m!==ym(UI.base)?'<button type="button" class="btn sm" data-nav="0">Mês atual</button>':''}
+          <span class="leg"><span class="vr">▲ a receber</span><span class="vp">▼ a pagar</span><span class="lt">em atraso</span></span></div>
+        <div class="cgrid">${['dom','seg','ter','qua','qui','sex','sáb'].map(w=>`<div class="wh">${w}</div>`).join('')}${grid}</div>
+      </div>
+      <div class="cdet"><div class="dh"><div><b>${fmtD(st.sel)}</b> <span class="muted">${wday(st.sel)}</span></div>
+        <div class="dt"><span class="pos num">${n2(dr)}</span><span class="neg num">−${n2(dp)}</span><span class="num ${dr-dp<0?'neg':''}"><b>${n2(dr-dp)}</b></span></div></div>
+        <div class="dl">${detail}</div></div>
+    </div>
+    <div class="note">Títulos em aberto pela data de vencimento, de todas as empresas selecionadas. Dias anteriores à data de referência (${fmtD(UI.base)}) mostram títulos vencidos e ainda não liquidados. Clique em um dia para ver a composição.</div></div>`;
+  $('#proxBox').querySelectorAll('.cd[data-d]').forEach(b=>b.onclick=()=>{st.sel=b.dataset.d;renderProx(op);});
+  $('#proxBox').querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const n=+b.dataset.nav;st.m=n===0?ym(UI.base):ym(addDays((n<0?st.m+'-01':monthEnd(st.m)),n<0?-1:1));st.sel=null;renderProx(op);});
 }
 
 /* ---------- 3. Saldo previsto para o fim do mês ---------- */
@@ -2894,9 +2960,8 @@ $('#mxWrap').onclick=e=>{const b=e.target.closest('.tg[data-id]');if(!b)return;c
   UI.mxOpen.has(id)?UI.mxOpen.delete(id):UI.mxOpen.add(id);render();};
 $('#mxCsv').onclick=()=>{if(!MX)return;const txt='\uFEFF'+MX.map(r=>r.map((c,i)=>i<2?'"'+String(c).replace(/"/g,'""')+'"':String(c).replace('.',',')).join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download='demonstracao_fluxo_de_caixa.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
 $('#prDate').onclick=e=>{const b=e.target.closest('button');if(!b)return;UI.prDate=b.dataset.d;$('#prDate').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();};
-$('#proxDias').onclick=e=>{const b=e.target.closest('button');if(!b)return;UI.prox.dias=+b.dataset.d;$('#proxDias').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();};
 $('#proxTipo').onclick=e=>{const b=e.target.closest('button');if(!b)return;UI.prox.tipo=b.dataset.t;$('#proxTipo').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();};
-$('#proxExp').onclick=()=>{UI.prox.all=!UI.prox.all;UI.prox.touched=true;if(!UI.prox.all)UI.prox.open.clear();render();};
+$('#fBase').addEventListener('change',()=>{UI.prox.m=null;UI.prox.sel=null;});
 $('#smDt').onclick=e=>{const b=e.target.closest('button');if(!b)return;UI.sm.dt=b.dataset.d;$('#smDt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();};
 $('#prOver').onchange=e=>{UI.prOver=e.target.checked;render();};
 $('#ftFut').onchange=e=>{UI.ftFut=e.target.checked;render();};
